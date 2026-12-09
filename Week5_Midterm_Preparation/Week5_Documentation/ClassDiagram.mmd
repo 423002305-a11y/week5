@@ -1,0 +1,33 @@
+classDiagram
+    class Program {
+      +Main()
+    }
+    class MainForm {
+      -StudentRepository repository
+      -TextBox txtFullName
+      -TextBox txtCourse
+      -TextBox txtYearLevel
+      -DataGridView dgvStudents
+      +AddStudent()
+      +UpdateStudent()
+      +DeleteStudent()
+      +LoadStudents()
+      -TryReadInputs()
+    }
+    class Student {
+      +int StudentId
+      +string FullName
+      +string Course
+      +int YearLevel
+    }
+    class StudentRepository {
+      -string connectionString
+      +GetAll() List~Student~
+      +Add(Student) int
+      +Update(Student) int
+      +Delete(int) int
+    }
+    Program --> MainForm : starts
+    MainForm --> StudentRepository : calls
+    MainForm ..> Student : displays/edits
+    StudentRepository ..> Student : reads/writes
